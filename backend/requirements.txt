@@ -1,0 +1,12 @@
+# Install a CUDA build of torch appropriate for the RunPod image first when the
+# image does not already provide it.  The Dockerfile selects the CUDA 12.8 index.
+torch>=2.8,<2.12
+transformers>=5.5,<5.7
+accelerate>=1.12,<2
+datasets>=4.5,<5
+huggingface-hub>=1.4,<2
+safetensors>=0.6,<1
+tiktoken>=0.9,<1
+numpy>=2.2,<3
+runpod>=1.8,<2
+jlens @ git+https://github.com/anthropics/jacobian-lens.git@581d398613e5602a5af361e1c34d3a92ea82ba8e

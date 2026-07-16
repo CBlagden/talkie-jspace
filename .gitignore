@@ -1,0 +1,21 @@
+vendor/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.pytest_cache/
+**/.venv/
+**/.env*
+backend/build/
+backend/dist/
+
+# Generated fitting and release artifacts
+lenses/
+**/lenses/
+*.pt
+*.safetensors
+*.ckpt
+fit.checkpoint.*
+*.log
+*.tar
+*.tar.gz
+*.tgz

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talkie-jspace-backend"
+version = "0.1.0"
+description = "RunPod worker and fitting tools for Jacobian lenses over Talkie models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "accelerate>=1.12,<2",
+  "datasets>=4.5,<5",
+  "huggingface-hub>=1.4,<2",
+  "numpy>=2.2,<3",
+  "runpod>=1.8,<2",
+  "safetensors>=0.6,<1",
+  "tiktoken>=0.9,<1",
+  "torch>=2.8,<2.12",
+  "transformers>=5.5,<5.7",
+  "jlens @ git+https://github.com/anthropics/jacobian-lens.git@581d398613e5602a5af361e1c34d3a92ea82ba8e",
+]
+
+[project.scripts]
+talkie-fit-lenses = "talkie_jspace.fit_lenses:main"
+talkie-jspace-preflight = "talkie_jspace.preflight:main"
+talkie-jspace-worker = "talkie_jspace.worker:main"
+talkie-publish-hf = "talkie_jspace.publish_hf:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["talkie_jspace*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
